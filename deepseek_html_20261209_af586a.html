@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Великолепный век — интерактивная презентация</title>
+<style>
+  :root{
+    --bg:#3a0a14;
+    --card:#fff8f0;
+    --ink:#2b1a10;
+    --muted:#8a6a55;
+    --gold:#c9a227;
+    --gold-soft:#f5e9c8;
+    --burgundy:#6e1428;
+    --burgundy-deep:#4a0e1a;
+    --support:#1f5c4a;
+    --support-soft:#d4e3dc;
+    --line:#e0cfb8;
+    --radius:14px;
+    --gap:clamp(10px,1.6vw,20px);
+    --shadow:0 4px 18px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--burgundy-deep);
+    color:var(--card);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .6em;}
+  h1{font-size:clamp(1.7rem,4.2vw,2.8rem);}
+  h2{font-size:clamp(1.35rem,3vw,2.05rem);}
+  h3{font-size:clamp(1.05rem,2.2vw,1.35rem);}
+  p{margin:0 0 .8em;font-size:clamp(.95rem,1.6vw,1.1rem);}
+  ul{margin:0 0 .8em;padding-left:1.2em;}
+  li{margin-bottom:.45em;font-size:clamp(.95rem,1.6vw,1.08rem);}
+
+  .deck{position:relative;min-height:100vh;}
+
+  /* ---------- БАЗОВЫЙ СЛАЙД ---------- */
+  .slide{
+    display:none;
+    padding:clamp(18px,4vw,56px) clamp(16px,4vw,60px) 90px;
+    max-width:1100px;
+    margin:0 auto;
+    min-height:100vh;
+    overflow-y:auto;
+  }
+  .slide.active{display:block;animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .kicker{
+    display:inline-block;
+    font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;
+    background:rgba(201,162,39,.15);
+    border:1px solid rgba(201,162,39,.4);
+    padding:5px 14px;border-radius:999px;margin-bottom:14px;
+  }
+
+  /* ---------- СЛАЙД 1: ТИТУЛ ---------- */
+  #s1{
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,162,39,.18) 0%, transparent 50%),
+      radial-gradient(circle at 0% 100%, rgba(110,20,40,.6) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(31,92,74,.3) 0%, transparent 45%),
+      linear-gradient(180deg, #4a0e1a 0%, #2e060e 100%);
+    text-align:center;
+  }
+  #s1::before{
+    content:"";
+    position:absolute;inset:0;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(201,162,39,.06) 0 2px, transparent 2px),
+      radial-gradient(circle at 80% 60%, rgba(201,162,39,.05) 0 2px, transparent 2px);
+    background-size:60px 60px;
+  }
+  #s1 .ornament{font-size:clamp(2.5rem,7vw,5rem);color:var(--gold);opacity:.8;letter-spacing:.3em;margin-bottom:8px;}
+  #s1 .portraits{display:flex;gap:clamp(16px,4vw,48px);justify-content:center;align-items:flex-end;margin:clamp(16px,3vw,30px) 0;flex-wrap:wrap;}
+  .portrait{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .portrait .frame{
+    width:clamp(120px,24vw,190px);height:clamp(150px,30vw,230px);
+    border-radius:50% 50% 45% 45% / 40% 40% 60% 60%;
+    border:3px solid var(--gold);
+    background:radial-gradient(circle at 50% 35%, #f5e0c8 0%, #e8c9a8 60%, #d4a97e 100%);
+    position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.5);
+  }
+  .portrait.suleiman .frame::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 50% 30%, #c9956a 0%, #c9956a 16%, transparent 17%),
+      radial-gradient(ellipse at 50% 20%, #f5e9c8 0%, #f5e9c8 26%, transparent 27%),
+      radial-gradient(ellipse at 50% 18%, #c9a227 0%, #c9a227 30%, transparent 31%),
+      radial-gradient(circle at 38% 44%, #2b1a10 0%, #2b1a10 2.4%, transparent 3%),
+      radial-gradient(circle at 62% 44%, #2b1a10 0%, #2b1a10 2.4%, transparent 3%),
+      radial-gradient(ellipse at 50% 56%, #b07a4e 0%, #b07a4e 7%, transparent 8%),
+      radial-gradient(ellipse at 50% 78%, #6e1428 0%, #6e1428 34%, transparent 35%);
+  }
+  .portrait.hurrem .frame::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 50% 30%, #d9a97e 0%, #d9a97e 16%, transparent 17%),
+      radial-gradient(ellipse at 50% 22%, #8a1f38 0%, #8a1f38 24%, transparent 25%),
+      radial-gradient(ellipse at 50% 16%, #c9a227 0%, #c9a227 28%, transparent 29%),
+      radial-gradient(circle at 38% 44%, #2b1a10 0%, #2b1a10 2.4%, transparent 3%),
+      radial-gradient(circle at 62% 44%, #2b1a10 0%, #2b1a10 2.4%, transparent 3%),
+      radial-gradient(ellipse at 50% 56%, #e8c9a8 0%, #e8c9a8 7%, transparent 8%),
+      radial-gradient(ellipse at 50% 80%, #8a1f38 0%, #8a1f38 34%, transparent 35%);
+  }
+  .portrait .label{font-family:Georgia,serif;font-size:clamp(.85rem,1.8vw,1.05rem);color:var(--gold);letter-spacing:.06em;}
+  .portrait .sub{font-size:.75rem;color:rgba(255,248,240,.65);}
+  #s1 .meta{margin-top:clamp(22px,4vw,38px);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--gap);width:100%;text-align:left;}
+
+  /* ---------- СЛАЙД 2: О СЕРИАЛЕ ---------- */
+  #s2{
+    background:
+      radial-gradient(circle at 85% 15%, rgba(201,162,39,.15) 0%, transparent 40%),
+      linear-gradient(135deg, #3a0a14 0%, #5a1022 100%);
+  }
+  #s2 .big-num{
+    font-family:Georgia,serif;font-size:clamp(4rem,16vw,10rem);line-height:.9;
+    color:rgba(201,162,39,.18);font-weight:700;margin:0 0 -0.1em;
+  }
+  #s2 .grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--gap);}
+
+  /* ---------- СЛАЙД 3: ПЕРСОНАЖИ ---------- */
+  #s3{
+    background:
+      radial-gradient(circle at 10% 90%, rgba(31,92,74,.4) 0%, transparent 45%),
+      linear-gradient(180deg, #1a3a30 0%, #0f2620 100%);
+  }
+
+  /* ---------- СЛАЙД 4: ХЮРРЕМ И СУЛЕЙМАН ---------- */
+  #s4{
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,162,39,.2) 0%, transparent 50%),
+      linear-gradient(180deg, #5a1022 0%, #3a0a14 100%);
+  }
+  #s4 .duo{display:flex;gap:clamp(14px,3vw,30px);justify-content:center;flex-wrap:wrap;margin-bottom:clamp(16px,3vw,28px);}
+  #s4 .duo .portrait .frame{width:clamp(90px,18vw,140px);height:clamp(110px,22vw,170px);}
+
+  /* ---------- СЛАЙД 5: СЕЗОНЫ ---------- */
+  #s5{
+    background:
+      linear-gradient(180deg, #2e060e 0%, #4a0e1a 100%);
+  }
+  #s5 .timeline{position:relative;padding-left:28px;margin-top:10px;}
+  #s5 .timeline::before{
+    content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;
+    background:linear-gradient(180deg, var(--gold), rgba(201,162,39,.2));
+  }
+
+  /* ---------- СЛАЙД 6: ПРАВДА/ВЫМЫСЕЛ ---------- */
+  #s6{
+    background:
+      linear-gradient(90deg, rgba(31,92,74,.35) 0%, rgba(31,92,74,.35) 50%, rgba(110,20,40,.5) 50%, rgba(110,20,40,.5) 100%),
+      #2e060e;
+  }
+  #s6 .split-label{display:flex;justify-content:space-between;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+
+  /* ---------- СЛАЙД 7: КВИЗ ---------- */
+  #s7{
+    background:
+      radial-gradient(circle at 50% 50%, rgba(201,162,39,.12) 0%, transparent 60%),
+      linear-gradient(180deg, #3a0a14 0%, #1a0409 100%);
+  }
+  #s7 .quiz-card{
+    background:var(--card);color:var(--ink);
+    border:2px solid var(--gold);border-radius:18px;
+    padding:clamp(18px,3vw,32px);box-shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+
+  /* ---------- СЛАЙД 8: ПРОВЕРЬ СЕБЯ ---------- */
+  #s8{
+    background:
+      radial-gradient(circle at 20% 20%, rgba(201,162,39,.12) 0%, transparent 40%),
+      linear-gradient(180deg, #fff8f0 0%, #f5e9d8 100%);
+    color:var(--ink);
+  }
+  #s8 h2{color:var(--burgundy);}
+  #s8 .kicker{background:rgba(110,20,40,.1);border-color:rgba(110,20,40,.3);color:var(--burgundy);}
+  #s8 .hint{color:var(--muted);}
+
+  /* ---------- СЛАЙД 9: ВЫВОДЫ ---------- */
+  #s9{
+    background:
+      radial-gradient(circle at 50% 100%, rgba(201,162,39,.18) 0%, transparent 50%),
+      linear-gradient(180deg, #4a0e1a 0%, #2e060e 100%);
+  }
+  #s9 .card{border:2px solid var(--gold);}
+
+  /* ---------- ОБЩИЕ КАРТОЧКИ ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:clamp(14px,2.2vw,24px);
+    box-shadow:var(--shadow);
+    position:relative;overflow:hidden;color:var(--ink);
+  }
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--burgundy);}
+  .card.support::before{background:var(--support);}
+  .card.gold::before{background:var(--gold);}
+  .grid{display:grid;gap:var(--gap);}
+  .grid.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+  .grid.three{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));}
+  .highlight{background:linear-gradient(transparent 55%,rgba(201,162,39,.35) 55%);font-weight:600;}
+  .marker{
+    border-left:4px solid var(--gold);
+    background:rgba(201,162,39,.12);
+    color:var(--card);
+    padding:.6em .9em;border-radius:8px;margin:.6em 0;
+    font-size:.97rem;border:1px solid rgba(201,162,39,.25);
+  }
+  .marker.support{border-left-color:var(--support);background:rgba(31,92,74,.15);border-color:rgba(31,92,74,.3);}
+  .marker.gold{border-left-color:var(--gold);background:rgba(201,162,39,.12);}
+
+  /* Раскрывашки */
+  .reveal{
+    width:100%;text-align:left;cursor:pointer;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;
+    font:inherit;color:var(--ink);transition:border-color .2s,background .2s;
+  }
+  .reveal:hover{border-color:var(--gold);}
+  .reveal:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .reveal .q{font-weight:600;display:flex;justify-content:space-between;gap:10px;}
+  .reveal .a{display:none;margin-top:10px;color:var(--muted);font-size:.95rem;border-top:1px dashed var(--line);padding-top:10px;}
+  .reveal[aria-expanded="true"] .a{display:block;}
+  .reveal[aria-expanded="true"]{border-color:var(--gold);background:#fffaf0;}
+
+  /* Сортировка */
+  .sort-item{border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;background:var(--card);color:var(--ink);}
+  .sort-item .stmt{font-weight:600;margin-bottom:8px;font-size:.97rem;}
+  .sort-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .sort-btns button{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 14px;border-radius:999px;transition:background .15s,border-color .15s;}
+  .sort-btns button:hover{border-color:var(--gold);}
+  .sort-btns button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .sort-btns button.correct{background:var(--support-soft);border-color:var(--support);color:var(--support);font-weight:700;}
+  .sort-btns button.wrong{background:#f6dede;border-color:#b23b3b;color:#b23b3b;}
+  .sort-feedback{font-size:.87rem;margin-top:8px;min-height:1.2em;}
+  .sort-feedback.ok{color:var(--support);}
+  .sort-feedback.no{color:#b23b3b;}
+
+  /* Сегмент */
+  .seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .seg button{font:inherit;font-size:.92rem;cursor:pointer;padding:8px 18px;border-radius:999px;border:1px solid rgba(201,162,39,.4);background:rgba(255,248,240,.08);color:var(--card);}
+  .seg button[aria-selected="true"]{background:var(--gold);color:var(--burgundy);border-color:var(--gold);font-weight:700;}
+  .seg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .seg-panel{border:1px dashed rgba(201,162,39,.4);border-radius:var(--radius);padding:16px;background:rgba(255,248,240,.06);color:var(--card);font-size:.96rem;}
+
+  /* Аккордеон */
+  .acc-item{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;background:var(--card);color:var(--ink);}
+  .acc-head{width:100%;text-align:left;font:inherit;font-weight:600;font-size:.96rem;padding:12px 16px;background:none;border:0;cursor:pointer;display:flex;justify-content:space-between;gap:10px;color:var(--ink);}
+  .acc-head:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;}
+  .acc-body{display:none;padding:0 16px 14px;color:var(--muted);font-size:.93rem;}
+  .acc-item.open .acc-body{display:block;}
+  .acc-item.open .acc-head{color:var(--burgundy);}
+
+  /* Квиз */
+  .quiz-q{font-weight:600;margin-bottom:10px;font-size:1.05rem;color:var(--ink);}
+  .quiz-opts{display:grid;gap:8px;}
+  .quiz-opts button{font:inherit;font-size:.94rem;text-align:left;cursor:pointer;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);}
+  .quiz-opts button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .quiz-opts button.correct{background:var(--support-soft);border-color:var(--support);color:var(--support);font-weight:700;}
+  .quiz-opts button.wrong{background:#f6dede;border-color:#b23b3b;color:#b23b3b;}
+  .quiz-feedback{margin-top:10px;font-size:.92rem;min-height:1.2em;font-weight:500;}
+  .quiz-feedback.ok{color:var(--support);}
+  .quiz-feedback.no{color:#b23b3b;}
+
+  /* Флип-карточки */
+  .flip-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;}
+  .flip-count{font-size:.9rem;color:var(--burgundy);margin-left:auto;font-weight:600;}
+  .flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+  .flip{
+    perspective:1000px;height:165px;cursor:pointer;
+    border:0;background:transparent;padding:0;
+    font:inherit;color:var(--ink);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .flip:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px;border-radius:12px;}
+  .flip-inner{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;
+    -webkit-transform-style:preserve-3d;
+    transition:transform .4s ease;
+    -webkit-transition:-webkit-transform .4s ease;
+  }
+  .flip[aria-pressed="true"] .flip-inner{
+    transform:rotateY(180deg);
+    -webkit-transform:rotateY(180deg);
+  }
+  .flip-face{
+    position:absolute;inset:0;
+    -webkit-backface-visibility:hidden;
+    backface-visibility:hidden;
+    border-radius:12px;border:1px solid var(--line);
+    padding:12px;display:flex;flex-direction:column;justify-content:center;
+    background:var(--card);color:var(--ink);
+    overflow:auto;text-align:left;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+  }
+  .flip-front{border-top:3px solid var(--gold);}
+  .flip-front .term{font-family:Georgia,serif;font-weight:700;font-size:1rem;color:var(--ink);}
+  .flip-front .tag{font-size:.7rem;color:var(--burgundy);text-transform:uppercase;letter-spacing:.08em;margin-top:6px;}
+  .flip-back{
+    transform:rotateY(180deg);
+    -webkit-transform:rotateY(180deg);
+    background:#fffaf0;font-size:.85rem;color:var(--muted);
+    border-top:3px solid var(--support);
+  }
+  .flip-back strong{color:var(--burgundy);display:block;margin-bottom:4px;font-size:.8rem;}
+
+  /* Кнопки */
+  .btn{font:inherit;font-size:.9rem;cursor:pointer;border-radius:10px;padding:8px 16px;border:1px solid var(--gold);background:var(--gold);color:var(--burgundy);font-weight:700;}
+  .btn.ghost{background:transparent;color:var(--gold);}
+  .btn:focus-visible{outline:3px solid var(--card);outline-offset:2px;}
+  #s8 .btn{background:var(--burgundy);color:var(--card);border-color:var(--burgundy);}
+  #s8 .btn.ghost{background:transparent;color:var(--burgundy);}
+
+  /* Управление */
+  .controls{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(46,6,14,.96);border-top:1px solid rgba(201,162,39,.35);backdrop-filter:blur(6px);}
+  .controls button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid rgba(201,162,39,.5);background:transparent;color:var(--gold);padding:8px 14px;font-size:.9rem;}
+  .controls button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .controls button:disabled{opacity:.35;cursor:default;}
+  .progress-text{font-size:.85rem;color:var(--gold);white-space:nowrap;}
+  .progress-bar{position:fixed;bottom:0;left:0;height:4px;background:var(--gold);width:0;z-index:21;transition:width .25s;}
+  .spacer{flex:1;}
+  .hint{font-size:.82rem;color:rgba(255,248,240,.6);}
+
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+  @media (max-width:420px){.flip{height:180px;}.controls button{padding:8px 10px;}.portraits{gap:12px;}}
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- 1. ТИТУЛ -->
+  <section class="slide active" id="s1" aria-label="Титульный слайд">
+    <div class="ornament">✦ ❖ ✦</div>
+    <span class="kicker">Турецкий исторический сериал</span>
+    <h1>Великолепный век</h1>
+    <p style="font-size:clamp(1.05rem,2vw,1.3rem);color:var(--gold);letter-spacing:.08em;">Muhteşem Yüzyıl — эпоха Сулеймана Великолепного и Хюррем Султан</p>
+    <div class="portraits">
+      <div class="portrait hurrem">
+        <div class="frame" role="img" aria-label="Стилизованный портрет Хюррем Султан"></div>
+        <div class="label">Хюррем Султан</div>
+        <div class="sub">Александра / Анастасия</div>
+      </div>
+      <div class="portrait suleiman">
+        <div class="frame" role="img" aria-label="Стилизованный портрет Сулеймана Великолепного"></div>
+        <div class="label">Сулейман Великолепный</div>
+        <div class="sub">Кануни — Законодатель</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="card"><strong>Аудитория</strong>Самообразование / все, кто смотрел сериал</div>
+      <div class="card"><strong>Источник</strong>Fandom, Википедия, СМИ о сериале</div>
+      <div class="card"><strong>Управление</strong>← →, пробел, PageUp/PageDown, Home/End, F — полный экран, свайпы</div>
+    </div>
+  </section>
+
+  <!-- 2. О СЕРИАЛЕ -->
+  <section class="slide" id="s2" aria-label="О сериале">
+    <span class="kicker">Блок 1 · Общее</span>
+    <div class="big-num">1520</div>
+    <h2>Что такое «Великолепный век»</h2>
+    <div class="grid-cards">
+      <div class="card">
+        <h3>Турецкая историческая драма</h3>
+        <p>Сериал выходит с 5 января 2011 года. Повествует о правлении султана Сулеймана I и его отношениях с наложницей Хюррем (Александрой), принявшей ислам.</p>
+      </div>
+      <div class="card support">
+        <h3>139 серий, 4 сезона</h3>
+        <p>Действие охватывает период с 1520 по 1566 год — от восшествия Сулеймана на престол до его смерти.</p>
+      </div>
+    </div>
+    <div class="marker gold">XVI век считается «золотым веком» Османской империи: армия воевала от Венгрии до Персии, флот господствовал в Средиземном море, Стамбул был крупнейшим городом Европы.</div>
+  </section>
+
+  <!-- 3. ПЕРСОНАЖИ -->
+  <section class="slide" id="s3" aria-label="Главные герои">
+    <span class="kicker">Блок 2 · Персонажи</span>
+    <h2>Кто есть кто</h2>
+    <p class="hint">Нажми на карточку — увидишь краткое описание.</p>
+    <div class="grid two" id="revealBox"></div>
+  </section>
+
+  <!-- 4. ХЮРРЕМ И СУЛЕЙМАН -->
+  <section class="slide" id="s4" aria-label="Хюррем и Сулейман">
+    <span class="kicker">Блок 3 · Главная линия</span>
+    <h2>Хюррем и Сулейман</h2>
+    <div class="duo">
+      <div class="portrait hurrem">
+        <div class="frame" role="img" aria-label="Стилизованный портрет Хюррем"></div>
+        <div class="label">Хюррем</div>
+      </div>
+      <div class="portrait suleiman">
+        <div class="frame" role="img" aria-label="Стилизованный портрет Сулеймана"></div>
+        <div class="label">Сулейман</div>
+      </div>
+    </div>
+    <div class="seg" role="tablist" aria-label="Аспекты истории Хюррем">
+      <button role="tab" aria-selected="true" data-tab="h1" id="tab-h1" aria-controls="panel-h1">Происхождение</button>
+      <button role="tab" aria-selected="false" data-tab="h2" id="tab-h2" aria-controls="panel-h2">Путь к власти</button>
+      <button role="tab" aria-selected="false" data-tab="h3" id="tab-h3" aria-controls="panel-h3">Соперницы</button>
+    </div>
+    <div class="seg-panel" role="tabpanel" id="panel-h1" aria-labelledby="tab-h1">Александра (Анастасия) — славянка, захваченная крымскими татарами и переправленная в Стамбул в 1520 году. Приняла ислам и получила имя Хюррем.</div>
+    <div class="seg-panel" role="tabpanel" id="panel-h2" aria-labelledby="tab-h2" hidden>Стала любимой наложницей, а затем женой султана. Нейтрализовала всех, кто мешал её амбициям. Официально Сулейман женился на ней во втором сезоне.</div>
+    <div class="seg-panel" role="tabpanel" id="panel-h3" aria-labelledby="tab-h3" hidden>Против неё ополчались Махидевран (первая жена султана), Валиде Султан (мать Сулеймана) и великий визирь Ибрагим-паша. Позже появлялись соперницы: Изабелла Кастильская, Фирузе.</div>
+  </section>
+
+  <!-- 5. СЕЗОНЫ -->
+  <section class="slide" id="s5" aria-label="Сезоны">
+    <span class="kicker">Блок 4 · Сюжет</span>
+    <h2>Четыре сезона</h2>
+    <p class="hint">Нажми на сезон, чтобы увидеть ключевые события.</p>
+    <div class="timeline" id="accBox"></div>
+  </section>
+
+  <!-- 6. ПРАВДА/ВЫМЫСЕЛ -->
+  <section class="slide" id="s6" aria-label="Правда и вымысел">
+    <span class="kicker">Блок 5 · Реальность vs сериал</span>
+    <h2>Правда или вымысел?</h2>
+    <div class="split-label"><span style="color:#9fd4c0;">← Реальность</span><span style="color:#f0b0b0;">Вымысел →</span></div>
+    <p class="hint">Определи, существовал ли персонаж в реальности.</p>
+    <div id="sortBox"></div>
+  </section>
+
+  <!-- 7. КВИЗ -->
+  <section class="slide" id="s7" aria-label="Квиз по сериалу">
+    <span class="kicker">Квиз</span>
+    <h2>Проверь, насколько ты внимателен</h2>
+    <div class="quiz-card" id="quizCard">
+      <p class="quiz-q" id="quizQuestion"></p>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="quiz-feedback" id="quizFb" aria-live="polite"></div>
+      <p class="hint" id="quizProgress" style="margin-top:12px;"></p>
+    </div>
+  </section>
+
+  <!-- 8. ПРОВЕРЬ СЕБЯ -->
+  <section class="slide" id="s8" aria-label="Проверь себя">
+    <span class="kicker">Проверь себя</span>
+    <h2>Термин → определение</h2>
+    <div class="flip-toolbar">
+      <button class="btn" id="flipAll" type="button">Перевернуть все</button>
+      <button class="btn ghost" id="flipReset" type="button">Сбросить</button>
+      <span class="flip-count" id="flipCount">Открыто: 0 / 12</span>
+    </div>
+    <div class="flip-grid" id="flipGrid"></div>
+    <p class="hint">Переворот: клик, Enter или пробел. Карточки фиксированной высоты, обратная сторона прокручивается.</p>
+  </section>
+
+  <!-- 9. ВЫВОДЫ -->
+  <section class="slide" id="s9" aria-label="Выводы">
+    <span class="kicker">Итог</span>
+    <h2>Что важно помнить о «Великолепном веке»</h2>
+    <div class="card support">
+      <ul>
+        <li>Сериал — художественный вымысел, вдохновлённый историей, а не документальная реконструкция.</li>
+        <li>Каркас дат и главных событий совпадает с реальностью: 1520–1566, Сулейман и Хюррем — исторические фигуры.</li>
+        <li>Часть персонажей вымышлена: Сюмбюль-ага, Садыка, Лука, Фирузе, Изабелла Фортуна.</li>
+        <li>Сериал снимался в Турции и стал одним из самых успешных турецких сериалов в мире.</li>
+        <li>Источник: Fandom, Википедия, публикации СМИ о сериале.</li>
+      </ul>
+    </div>
+    <p class="marker gold">Учебные примеры и вымышленные персонажи помечены как «вымысел» или «по версии сериала».</p>
+  </section>
+
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="controls">
+  <button id="prevBtn" type="button" aria-label="Предыдущий слайд">← Назад</button>
+  <button id="nextBtn" type="button" aria-label="Следующий слайд">Вперёд →</button>
+  <span class="progress-text" id="progressText">1 / 9</span>
+  <span class="spacer"></span>
+  <button id="fsBtn" type="button" aria-label="Полный экран (F)">⛶ F</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Навигация ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var total = slides.length;
+  var current = 0;
+  var progressText = document.getElementById("progressText");
+  var progressBar = document.getElementById("progressBar");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var fsBtn = document.getElementById("fsBtn");
+
+  function show(index){
+    if(index < 0 || index >= total) return;
+    slides[current].classList.remove("active");
+    current = index;
+    slides[current].classList.add("active");
+    slides[current].scrollTop = 0;
+    progressText.textContent = (current + 1) + " / " + total;
+    progressBar.style.width = ((current + 1) / total * 100) + "%";
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  prevBtn.addEventListener("click", function(){ show(current - 1); prevBtn.blur(); });
+  nextBtn.addEventListener("click", function(){ show(current + 1); nextBtn.blur(); });
+
+  /* ---------- Полный экран ---------- */
+  function toggleFullscreen(){
+    var el = document.documentElement;
+    if(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement){
+      if(document.exitFullscreen) document.exitFullscreen();
+      else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+      else if(document.msExitFullscreen) document.msExitFullscreen();
+      return;
+    }
+    var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if(!req) return;
+    var p = req.call(el);
+    if(p && typeof p.catch === "function") p.catch(function(){});
+  }
+  fsBtn.addEventListener("click", function(){ toggleFullscreen(); fsBtn.blur(); });
+
+  /* ---------- Клавиатура ---------- */
+  function isInteractiveTarget(t){
+    if(!t) return false;
+    var tag = t.tagName;
+    return tag === "BUTTON" || tag === "INPUT" || tag === "SELECT" ||
+           tag === "TEXTAREA" || tag === "A" || t.getAttribute("role") === "tab" ||
+           t.hasAttribute("contenteditable");
+  }
+
+  document.addEventListener("keydown", function(e){
+    var t = e.target;
+    if(isInteractiveTarget(t)){
+      if(e.key === " " || e.key === "Enter") return;
+    }
+    if(e.key === "ArrowRight" || e.key === "PageDown"){ e.preventDefault(); show(current + 1); }
+    else if(e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); show(current - 1); }
+    else if(e.key === " "){ if(!isInteractiveTarget(t)){ e.preventDefault(); show(current + 1); } }
+    else if(e.key === "Home"){ e.preventDefault(); show(0); }
+    else if(e.key === "End"){ e.preventDefault(); show(total - 1); }
+    else if(e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А"){
+      if(!isInteractiveTarget(t)){ e.preventDefault(); toggleFullscreen(); }
+    }
+  });
+
+  /* ---------- Свайпы ---------- */
+  var touchX = null;
+  document.addEventListener("touchstart", function(e){
+    if(e.touches.length === 1) touchX = e.touches[0].clientX;
+  }, {passive:true});
+  document.addEventListener("touchend", function(e){
+    if(touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if(Math.abs(dx) < 50) return;
+    if(dx < 0) show(current + 1); else show(current - 1);
+  }, {passive:true});
+
+  /* ---------- Раскрывашки ---------- */
+  var revealData = [
+    {q:"Сулейман Великолепный", a:"Султан Османской империи (1520–1566). Центральная фигура, правитель и возлюбленный Хюррем. Историческая личность."},
+    {q:"Хюррем Султан", a:"Славянка Александра (Анастасия), взятая в плен и попавшая в гарем. Стала любимой наложницей, затем женой султана."},
+    {q:"Махидевран Султан", a:"Первая жена Сулеймана, мать шехзаде Мустафы. Главная соперница Хюррем в первые сезоны."},
+    {q:"Валиде Султан", a:"Мать Сулеймана, влиятельная фигура гарема. Противница Хюррем."},
+    {q:"Ибрагим-паша", a:"Великий визирь и друг Сулеймана. Женат на Хатидже, сестре султана. Казнён в 1536 году."},
+    {q:"Хатидже Султан", a:"Сестра Сулеймана, жена Ибрагима-паши. Со временем становится врагом Хюррем."}
+  ];
+  var revealBox = document.getElementById("revealBox");
+  revealData.forEach(function(item){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "reveal"; b.setAttribute("aria-expanded","false");
+    b.innerHTML = '<span class="q"><span>' + item.q + '</span><span>+</span></span><span class="a">' + item.a + '</span>';
+    b.addEventListener("click", function(){
+      var open = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", open ? "false" : "true");
+      b.querySelector(".q span:last-child").textContent = open ? "+" : "−";
+    });
+    revealBox.appendChild(b);
+  });
+
+  /* ---------- Сегмент ---------- */
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
+  var panels = {h1:document.getElementById("panel-h1"),h2:document.getElementById("panel-h2"),h3:document.getElementById("panel-h3")};
+  segBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      segBtns.forEach(function(b){ b.setAttribute("aria-selected","false"); });
+      btn.setAttribute("aria-selected","true");
+      Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== btn.dataset.tab); });
+      btn.blur();
+    });
+  });
+
+  /* ---------- Аккордеон ---------- */
+  var accData = [
+    {t:"Сезон 1 (1520–1526)", d:"Александра попадает в гарем, влюбляет в себя Сулеймана. Против неё — Махидевран, Валиде и Ибрагим. Захват Белграда, начало возвышения Хюррем."},
+    {t:"Сезон 2 (1526–1533)", d:"Вражда обостряется. Появляется соперница — Изабелла Кастильская. Ибрагим изменяет Хатидже. Сулейман официально женится на Хюррем."},
+    {t:"Сезон 3 (1533–1543)", d:"Хюррем на пике власти. Хатидже мстит, отправляя к султану Фирузе. Казнь Ибрагима. Приезд Шах Султан."},
+    {t:"Сезон 4 (1544–1566)", d:"Борьба за престол между детьми Хюррем и Махидевран. Мустафа казнён (1553). Селим при поддержке Нурбану побеждает Баязида. Смерть Сулеймана (1566)."}
+  ];
+  var accBox = document.getElementById("accBox");
+  accData.forEach(function(item){
+    var wrap = document.createElement("div"); wrap.className = "acc-item";
+    var head = document.createElement("button");
+    head.type = "button"; head.className = "acc-head"; head.setAttribute("aria-expanded","false");
+    head.innerHTML = "<span>" + item.t + "</span><span>+</span>";
+    var body = document.createElement("div"); body.className = "acc-body"; body.textContent = item.d;
+    head.addEventListener("click", function(){
+      var isOpen = wrap.classList.contains("open");
+      Array.prototype.forEach.call(accBox.children, function(el){
+        el.classList.remove("open");
+        el.querySelector(".acc-head").setAttribute("aria-expanded","false");
+        el.querySelector(".acc-head span:last-child").textContent = "+";
+      });
+      if(!isOpen){
+        wrap.classList.add("open");
+        head.setAttribute("aria-expanded","true");
+        head.querySelector("span:last-child").textContent = "−";
+      }
+      head.blur();
+    });
+    wrap.appendChild(head); wrap.appendChild(body); accBox.appendChild(wrap);
+  });
+
+  /* ---------- Сортировка ---------- */
+  var sortData = [
+    {stmt:"Сюмбюль-ага", cat:"Вымысел"},
+    {stmt:"Хюррем Султан", cat:"Реальность"},
+    {stmt:"Садыка Хатун", cat:"Вымысел"},
+    {stmt:"Ибрагим-паша", cat:"Реальность"},
+    {stmt:"Лука (художник)", cat:"Вымысел"},
+    {stmt:"Махидевран Султан", cat:"Реальность"}
+  ];
+  var sortBox = document.getElementById("sortBox");
+  sortData.forEach(function(item){
+    var wrap = document.createElement("div"); wrap.className = "sort-item";
+    var s = document.createElement("div"); s.className = "stmt"; s.textContent = item.stmt;
+    var btns = document.createElement("div"); btns.className = "sort-btns";
+    var fb = document.createElement("div"); fb.className = "sort-feedback";
+    var done = false;
+    ["Реальность","Вымысел"].forEach(function(cat){
+      var b = document.createElement("button"); b.type = "button"; b.textContent = cat;
+      b.addEventListener("click", function(){
+        if(done) return;
+        if(cat === item.cat){
+          b.classList.add("correct");
+          fb.textContent = cat === "Реальность" ? "Верно: историческая личность." : "Верно: персонаж вымышлен (по данным источников).";
+          fb.className = "sort-feedback ok"; done = true;
+          Array.prototype.forEach.call(btns.children, function(x){ x.disabled = true; });
+        } else {
+          b.classList.add("wrong");
+          fb.textContent = "Неверно. Подсказка: Сюмбюль-ага жил в другую эпоху, Садыка и Лука — выдумка сценаристов.";
+          fb.className = "sort-feedback no";
+          setTimeout(function(){ b.classList.remove("wrong"); }, 900);
+        }
+      });
+      btns.appendChild(b);
+    });
+    wrap.appendChild(s); wrap.appendChild(btns); wrap.appendChild(fb); sortBox.appendChild(wrap);
+  });
+
+  /* ---------- Квиз ---------- */
+  var quizData = [
+    {q:"В каком году начинается действие сериала (восшествие Сулеймана на престол)?", opts:["1500","1520","1550","1566"], ok:1},
+    {q:"Как звали Хюррем Султан до принятия ислама?", opts:["Александра","Изабелла","Нурбану","Фирузе"], ok:0},
+    {q:"Какой персонаж, по данным источников, является вымышленным?", opts:["Ибрагим-паша","Махидевран Султан","Сюмбюль-ага","Хюррем Султан"], ok:2},
+    {q:"Сколько сезонов у сериала?", opts:["3","4","5","6"], ok:1},
+    {q:"Кто был великим визирем и другом Сулеймана, казнённым в 1536 году?", opts:["Рустем-паша","Ибрагим-паша","Лютфи-паша","Пири-паша"], ok:1}
+  ];
+  var quizIndex = 0;
+  var quizQuestion = document.getElementById("quizQuestion");
+  var quizOpts = document.getElementById("quizOpts");
+  var quizFb = document.getElementById("quizFb");
+  var quizProgress = document.getElementById("quizProgress");
+
+  function renderQuiz(){
+    var item = quizData[quizIndex];
+    quizQuestion.textContent = (quizIndex + 1) + ". " + item.q;
+    quizOpts.innerHTML = "";
+    quizFb.textContent = ""; quizFb.className = "quiz-feedback";
+    quizProgress.textContent = "Вопрос " + (quizIndex + 1) + " из " + quizData.length;
+    item.opts.forEach(function(opt, i){
+      var b = document.createElement("button"); b.type = "button"; b.textContent = opt;
+      b.addEventListener("click", function(){
+        if(b.classList.contains("correct")) return;
+        if(i === item.ok){
+          b.classList.add("correct");
+          quizFb.textContent = "Верно!";
+          quizFb.className = "quiz-feedback ok";
+          Array.prototype.forEach.call(quizOpts.children, function(x){ x.disabled = true; });
+          setTimeout(function(){
+            if(quizIndex < quizData.length - 1){ quizIndex++; renderQuiz(); }
+            else { quizQuestion.textContent = "Квиз завершён!"; quizOpts.innerHTML = ""; quizFb.textContent = "Отличная работа. Ты знаешь «Великолепный век»."; quizFb.className = "quiz-feedback ok"; quizProgress.textContent = ""; }
+          }, 1200);
+        } else {
+          b.classList.add("wrong");
+          quizFb.textContent = "Неверно. Попробуй ещё раз.";
+          quizFb.className = "quiz-feedback no";
+          setTimeout(function(){ b.classList.remove("wrong"); }, 900);
+        }
+        b.blur();
+      });
+      quizOpts.appendChild(b);
+    });
+  }
+  renderQuiz();
+
+  /* ---------- Флип-карточки ---------- */
+  var flipData = [
+    {term:"Сулейман Великолепный", def:"Султан Османской империи (1520–1566), центральная фигура сериала."},
+    {term:"Хюррем Султан", def:"Славянка Александра, ставшая любимой наложницей и женой Сулеймана."},
+    {term:"Махидевран", def:"Первая жена Сулеймана, мать Мустафы, соперница Хюррем."},
+    {term:"Валиде Султан", def:"Мать Сулеймана, влиятельная фигура гарема, противница Хюррем."},
+    {term:"Ибрагим-паша", def:"Великий визирь и друг Сулеймана, казнён в 1536 году."},
+    {term:"Хатидже Султан", def:"Сестра Сулеймана, жена Ибрагима-паши."},
+    {term:"Сюмбюль-ага", def:"Евнух гарема в сериале. По данным историков, жил в другую эпоху — вымысел."},
+    {term:"Садыка Хатун", def:"Венгерка, мстящая султану. Полностью вымышленный персонаж."},
+    {term:"Изабелла Фортуна", def:"Принцесса Кастилии, соперница Хюррем. Собирательный образ, вымысел."},
+    {term:"Фирузе", def:"Фаворитка султана, соперница Хюррем. Вымышленный персонаж."},
+    {term:"Мерал Окай", def:"Сценарист сериала. Заявляла: «Это вымысел, вдохновлённый историей»."},
+    {term:"Muhteşem Yüzyıl", def:"Оригинальное турецкое название сериала, переводится как «Великолепное столетие»."}
+  ];
+  var flipGrid = document.getElementById("flipGrid");
+  var flipCountEl = document.getElementById("flipCount");
+  var flipAllBtn = document.getElementById("flipAll");
+  var flipResetBtn = document.getElementById("flipReset");
+  var flipCards = [];
+
+  function updateFlipCount(){
+    var open = 0;
+    flipCards.forEach(function(c){
+      if(c.getAttribute("aria-pressed") === "true") open++;
+    });
+    flipCountEl.textContent = "Открыто: " + open + " / " + flipCards.length;
+  }
+
+  function makeFlipCard(item){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "flip";
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", "Карточка: " + item.term + ". Нажми, чтобы перевернуть.");
+
+    var inner = document.createElement("span");
+    inner.className = "flip-inner";
+
+    var front = document.createElement("span");
+    front.className = "flip-face flip-front";
+    var term = document.createElement("span");
+    term.className = "term";
+    term.textContent = item.term;
+    var tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = "термин";
+    front.appendChild(term);
+    front.appendChild(tag);
+
+    var back = document.createElement("span");
+    back.className = "flip-face flip-back";
+    var strong = document.createElement("strong");
+    strong.textContent = "Определение";
+    back.appendChild(strong);
+    back.appendChild(document.createTextNode(item.def));
+
+    inner.appendChild(front);
+    inner.appendChild(back);
+    b.appendChild(inner);
+
+    function toggle(){
+      var pressed = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute("aria-pressed", pressed ? "false" : "true");
+      updateFlipCount();
+    }
+
+    b.addEventListener("click", function(e){
+      e.preventDefault();
+      toggle();
+      b.blur();
+    });
+
+    b.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        e.stopPropagation();
+        toggle();
+      }
+    });
+
+    return b;
+  }
+
+  flipData.forEach(function(item){
+    var card = makeFlipCard(item);
+    flipGrid.appendChild(card);
+    flipCards.push(card);
+  });
+
+  flipAllBtn.addEventListener("click", function(){
+    flipCards.forEach(function(c){ c.setAttribute("aria-pressed", "true"); });
+    updateFlipCount();
+    flipAllBtn.blur();
+  });
+
+  flipResetBtn.addEventListener("click", function(){
+    flipCards.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+    updateFlipCount();
+    flipResetBtn.blur();
+  });
+
+  updateFlipCount();
+
+  /* ---------- Инициализация ---------- */
+  show(0);
+})();
+</script>
+</body>
+</html>
